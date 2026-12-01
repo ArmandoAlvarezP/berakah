@@ -6,7 +6,7 @@ import { getAlumnos } from "./get-alumnos";
 
 // Agregar Alumno
 
-export const agregarAlumno = async( nombre:string, curp:string, tipo:string, fechaEmision:Date, especialidad:string, emisora:string, autorizada: string, folio:string ) => {
+export const agregarAlumno = async( nombre:string, curp:string, tipo:string, fechaEmision?: Date, especialidad?: string, emisora?: string, autorizada?: string, folio?: string ) => {
 
 
     if ( !fechaEmision && !especialidad && !emisora && !autorizada && !folio ) {
@@ -44,7 +44,7 @@ export const agregarAlumno = async( nombre:string, curp:string, tipo:string, fec
             
         }
 
-    } else {
+    } else if (fechaEmision && especialidad && emisora && autorizada && folio) {
 
         try {
             
@@ -95,6 +95,11 @@ export const agregarAlumno = async( nombre:string, curp:string, tipo:string, fec
             }
             
         }
+    }
+
+    return {
+        ok: false,
+        message: 'Completa los datos de la certificación'
     }
 }
 

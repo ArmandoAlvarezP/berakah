@@ -94,7 +94,7 @@ export const ModalAgregarAlumno = () => {
                                 "mb-5 mt-2 text-gray-800 focus:outline-none focus:border focus:border-[#00795D] font-normal w-full h-10 flex items-center pl-3 text-sm border-gray-300 rounded-3xl border",
                                 { "border-red-600": errors.curp }
                             )
-                        } placeholder="CURP"
+                        } placeholder="CURP/ID OFICIAL"
                         {...register("curp", { required: true })}
                     />
 
