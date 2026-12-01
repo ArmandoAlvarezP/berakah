@@ -6,28 +6,19 @@ import { getAlumnos } from "./get-alumnos";
 
 // Agregar Alumno
 
-export const agregarAlumno = async( nombre:string, curp:string, tipo:string, fechaEmision:Date, especialidad:string, emisora:string, autorizada: string, folio:string ) => {
+export const agregarAlumno = async( nombre:string, curp:string, tipo:string, fechaEmision?: Date, especialidad?: string, emisora?: string, autorizada?: string, folio?: string ) => {
 
-    try {
-        
-        await prisma.alumno.create({
-            data: {
-                nombre,
-                curp: curp.toUpperCase(),
-                certificaciones: {
-                    create: [
-                        {
-                            tipo,
-                            fechaEmision: new Date(fechaEmision).toISOString(),
-                            especialidad,
-                            emisora,
-                            autorizada,
-                            folio
-                        }
-                ]
+
+    if ( !fechaEmision && !especialidad && !emisora && !autorizada && !folio ) {
+
+        try {
+            
+            await prisma.alumno.create({
+                data: {
+                    nombre,
+                    curp: curp.toUpperCase(),
                 }
-            }
-        })
+            })
 
         revalidatePath('/admin/dashboard');
 
@@ -36,26 +27,79 @@ export const agregarAlumno = async( nombre:string, curp:string, tipo:string, fec
             message: 'Alumno Agregado Correctamente'
         }
 
-    } catch (error: unknown) {
-        if( error instanceof Error ) {
-            console.log(error.message);
-            if( error.message.includes('curp') ) {
-                return {
-                    ok: false,
-                    message: 'Esa CURP ya está registrada'
-                } } else if ( error.message.includes('folio') ){
+        } catch (error: unknown) {
+            if( error instanceof Error ) {
+                console.log(error.message);
+                if( error.message.includes('curp') ) {
                     return {
                         ok: false,
-                        message: 'Ese Folio ya está registrado'
+                        message: 'Esa CURP ya está registrada'
+                    } } else {
+                    return {
+                        ok: false,
+                        message: 'Error agregando Alumno'
                     }
-                } else {
-                return {
-                    ok: false,
-                    message: 'Error agregando Alumno'
                 }
             }
+            
         }
-        
+
+    } else if (fechaEmision && especialidad && emisora && autorizada && folio) {
+
+        try {
+            
+            await prisma.alumno.create({
+                data: {
+                    nombre,
+                    curp: curp.toUpperCase(),
+                    certificaciones: {
+                        create: [
+                            {
+                                tipo,
+                                fechaEmision: new Date(fechaEmision).toISOString(),
+                                especialidad,
+                                emisora,
+                                autorizada,
+                                folio
+                            }
+                    ]
+                    }
+                }
+            })
+
+        revalidatePath('/admin/dashboard');
+
+        return {
+            ok: true,
+            message: 'Alumno Agregado Correctamente'
+        }
+
+        } catch (error: unknown) {
+            if( error instanceof Error ) {
+                console.log(error.message);
+                if( error.message.includes('curp') ) {
+                    return {
+                        ok: false,
+                        message: 'Esa CURP ya está registrada'
+                    } } else if ( error.message.includes('folio') ){
+                        return {
+                            ok: false,
+                            message: 'Ese Folio ya está registrado'
+                        }
+                    } else {
+                    return {
+                        ok: false,
+                        message: 'Error agregando Alumno'
+                    }
+                }
+            }
+            
+        }
+    }
+
+    return {
+        ok: false,
+        message: 'Completa los datos de la certificación'
     }
 }
 

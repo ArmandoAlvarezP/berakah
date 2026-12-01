@@ -94,7 +94,7 @@ export const ModalAgregarAlumno = () => {
                                 "mb-5 mt-2 text-gray-800 focus:outline-none focus:border focus:border-[#00795D] font-normal w-full h-10 flex items-center pl-3 text-sm border-gray-300 rounded-3xl border",
                                 { "border-red-600": errors.curp }
                             )
-                        } placeholder="CURP"
+                        } placeholder="CURP/ID OFICIAL"
                         {...register("curp", { required: true })}
                     />
 
@@ -110,6 +110,9 @@ export const ModalAgregarAlumno = () => {
                         {...register("tipo", { required: true })}
                     >
                         <option value="" disabled>TIPO DE CERTIFICACIÓN</option>
+                        <option value="En Curso">
+                            En Curso
+                        </option>
                         <option value="Diploma Certificado de especialidad SEP">
                             Diploma Certificado de especialidad SEP
                         </option>
@@ -139,7 +142,7 @@ export const ModalAgregarAlumno = () => {
                                 { "border-red-600": errors.fechaEmision }
                             )
                         }
-                        {...register("fechaEmision", { required: true })}
+                        {...register("fechaEmision", { required: false })}
                     />
 
                     <input
@@ -149,7 +152,7 @@ export const ModalAgregarAlumno = () => {
                                 { "border-red-600": errors.especialidad }
                             )
                         } placeholder="ESPECIALIDAD"
-                        {...register("especialidad", { required: true })}
+                        {...register("especialidad", { required: false })}
                     />
 
                     <input
@@ -159,7 +162,7 @@ export const ModalAgregarAlumno = () => {
                                 { "border-red-600": errors.emisora }
                             )
                         } placeholder="INSTITUCIÓN EMISORA"
-                        {...register("emisora", { required: true })}
+                        {...register("emisora", { required: false })}
                     />
 
                     <input
@@ -169,7 +172,7 @@ export const ModalAgregarAlumno = () => {
                                 { "border-red-600": errors.autorizada }
                             )
                         } placeholder="INSTITUCIÓN AUTORIZADA"
-                        {...register("autorizada", { required: true })}
+                        {...register("autorizada", { required: false })}
                     />
 
                     <input
@@ -179,7 +182,7 @@ export const ModalAgregarAlumno = () => {
                                 { "border-red-600": errors.folio }
                             )
                         } placeholder="FOLIO"
-                        {...register("folio", { required: true })}
+                        {...register("folio", { required: false })}
                     />
 
                     {/* Error */}
